@@ -1,0 +1,3 @@
+C:/Users/profj/OneDrive/Disciplinas - UC/UC - Compiladores/ast/compilador/CMakeFiles/compilador.dir
+C:/Users/profj/OneDrive/Disciplinas - UC/UC - Compiladores/ast/compilador/CMakeFiles/edit_cache.dir
+C:/Users/profj/OneDrive/Disciplinas - UC/UC - Compiladores/ast/compilador/CMakeFiles/rebuild_cache.dir

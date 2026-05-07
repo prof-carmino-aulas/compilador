@@ -1,0 +1,3 @@
+C:/GitHub/aulas/compilador/build/CMakeFiles/compilador.dir
+C:/GitHub/aulas/compilador/build/CMakeFiles/edit_cache.dir
+C:/GitHub/aulas/compilador/build/CMakeFiles/rebuild_cache.dir

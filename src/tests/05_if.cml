@@ -1,0 +1,7 @@
+int a = 1; 
+
+if(a > 10 ) {
+    print("a he maior do dez");
+} else {
+    print("a não he maior do dez");   
+}

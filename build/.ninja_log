@@ -1,0 +1,6 @@
+# ninja log v7
+5	250	7998314969601088	CMakeFiles/compilador.dir/src/lexer.cpp.obj	d9b656b8a79cdd54
+10	427	7998314969650588	CMakeFiles/compilador.dir/src/evaluator.cpp.obj	ff0e0f4b770c4b0c
+2	447	7998314969564935	CMakeFiles/compilador.dir/src/main.cpp.obj	438ac1988313db06
+7	466	7998314969625590	CMakeFiles/compilador.dir/src/parser.cpp.obj	a3725f1c1e53ab7f
+466	554	7998314974208232	compilador.exe	eece84ef22894f3
