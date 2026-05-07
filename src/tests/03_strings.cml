@@ -1,3 +1,3 @@
-print "Olá, Alunos!";
+print ("Olá, Alunos!");
 int nota = 8;
-print nota;
+print (nota);

@@ -15,4 +15,5 @@ private:
     void executeDecl(const DeclStmt* stmt);
     void executeAssign(const AssignStmt* stmt);
     void executePrint(const PrintStmt* stmt);
+    void executeIf(const IfStmt* stmt);
 };

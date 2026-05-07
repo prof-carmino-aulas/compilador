@@ -4,3 +4,13 @@
 2	447	7998314969564935	CMakeFiles/compilador.dir/src/main.cpp.obj	438ac1988313db06
 7	466	7998314969625590	CMakeFiles/compilador.dir/src/parser.cpp.obj	a3725f1c1e53ab7f
 466	554	7998314974208232	compilador.exe	eece84ef22894f3
+7	260	7998531957545678	CMakeFiles/compilador.dir/src/lexer.cpp.obj	d9b656b8a79cdd54
+12	447	7998531957600681	CMakeFiles/compilador.dir/src/evaluator.cpp.obj	ff0e0f4b770c4b0c
+10	505	7998531957575679	CMakeFiles/compilador.dir/src/parser.cpp.obj	a3725f1c1e53ab7f
+3	619	7998531957515025	CMakeFiles/compilador.dir/src/main.cpp.obj	438ac1988313db06
+619	773	7998531963667705	compilador.exe	eece84ef22894f3
+14	457	7998534506986005	CMakeFiles/compilador.dir/src/main.cpp.obj	438ac1988313db06
+17	510	7998534507021007	CMakeFiles/compilador.dir/src/parser.cpp.obj	a3725f1c1e53ab7f
+510	600	7998534511951618	compilador.exe	eece84ef22894f3
+16	273	7998538499388761	CMakeFiles/compilador.dir/src/lexer.cpp.obj	d9b656b8a79cdd54
+273	368	7998538501960984	compilador.exe	eece84ef22894f3

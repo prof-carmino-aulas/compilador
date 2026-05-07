@@ -1,0 +1,73 @@
+documento_alteracao/
+
+# =========================
+# Build / CMake
+# =========================
+
+build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+CTestTestfile.cmake
+Testing/
+Makefile
+
+# Arquivos gerados por CMake/Ninja
+.ninja_deps
+.ninja_log
+build.ninja
+rules.ninja
+install_manifest.txt
+
+# =========================
+# Executáveis e objetos C/C++
+# =========================
+
+*.exe
+*.out
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dll
+*.dylib
+
+# =========================
+# VS Code
+# =========================
+
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# =========================
+# Sistema operacional
+# =========================
+
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =========================
+# Arquivos temporários
+# =========================
+
+*.tmp
+*.temp
+*.log
+*.bak
+*.swp
+*.swo
+
+# =========================
+# Testes / saída local
+# =========================
+
+*.txt.out
+*.result
+*.diff

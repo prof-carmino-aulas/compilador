@@ -15,6 +15,7 @@ void Evaluator::run(const std::unique_ptr<Node>& root) {
         if (auto* decl = dynamic_cast<DeclStmt*>(root.get())) executeDecl(decl);
         else if (auto* assign = dynamic_cast<AssignStmt*>(root.get())) executeAssign(assign);
         else if (auto* print = dynamic_cast<PrintStmt*>(root.get())) executePrint(print);
+        else if (auto* ifStmt = dynamic_cast<IfStmt*>(root.get())) executeIf(ifStmt);
         else std::cerr << "Aviso: Nó não suportado na execução.\n";
     }
 }
@@ -41,6 +42,12 @@ double Evaluator::eval(const Node* node) {
         if (bin->op == "+") return left + right;
         if (bin->op == "-") return left - right;
         if (bin->op == "*") return left * right;
+        if (bin->op == "<") return left < right ? 1.0 : 0.0;
+        if (bin->op == ">") return left > right ? 1.0 : 0.0;
+        if (bin->op == "<=") return left <= right ? 1.0 : 0.0;
+        if (bin->op == ">=") return left >= right ? 1.0 : 0.0;
+        if (bin->op == "==") return std::abs(left - right) < 1e-9 ? 1.0 : 0.0;
+        if (bin->op == "!=") return std::abs(left - right) >= 1e-9 ? 1.0 : 0.0;
         if (bin->op == "/") {
             if (std::abs(right) < 1e-9) throw std::runtime_error("Divisão por zero");
             return left / right;
@@ -73,6 +80,16 @@ void Evaluator::executePrint(const PrintStmt* stmt) {
         } else {
             throw;
         }
+    }
+}
+
+void Evaluator::executeIf(const IfStmt* stmt) {
+    double condition = eval(stmt->condition.get());
+
+    if (std::abs(condition) >= 1e-9) {
+        run(stmt->thenBranch);
+    } else if (stmt->elseBranch) {
+        run(stmt->elseBranch);
     }
 }
 

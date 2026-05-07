@@ -12,6 +12,10 @@ void Parser::expect(TokenType type) {
             case TokenType::INT:      expected = "'int'"; break;
             case TokenType::FLOAT:    expected = "'float'"; break;
             case TokenType::DOUBLE:   expected = "'double'"; break;
+            case TokenType::IF:       expected = "'if'"; break;
+            case TokenType::ELSE:     expected = "'else'"; break;
+            case TokenType::LBRACE:   expected = "'{'"; break;
+            case TokenType::RBRACE:   expected = "'}'"; break;
             default:                  expected = std::to_string((int)type);
         }
         throw std::runtime_error("Erro de sintaxe na linha " + std::to_string(current().line) + 
@@ -39,12 +43,22 @@ std::unique_ptr<Node> Parser::parseStatementList() {
 }
 
 std::unique_ptr<Node> Parser::parseStatement() {
-    if (current().type == TokenType::INT || current().type == TokenType::FLOAT || current().type == TokenType::DOUBLE)
+    if (current().type == TokenType::INT ||
+        current().type == TokenType::FLOAT ||
+        current().type == TokenType::DOUBLE)
         return parseDeclaration();
+
     if (current().type == TokenType::IDENTIFIER)
         return parseAssignment();
+
     if (current().type == TokenType::PRINT)
         return parsePrintStmt();
+
+    if (current().type == TokenType::IF)
+        return parseIfStmt();
+
+    if (current().type == TokenType::LBRACE)
+        return parseBlock();
     throw std::runtime_error("Instrução inválida na linha " + std::to_string(current().line));
 }
 
@@ -82,6 +96,53 @@ std::unique_ptr<Node> Parser::parseAssignment() {
     return std::make_unique<AssignStmt>(name, std::move(expr));
 }
 
+std::unique_ptr<Node> Parser::parseIfStmt() {
+    expect(TokenType::IF);
+    expect(TokenType::LPAREN);
+
+    auto condition = parseExpression();
+
+    expect(TokenType::RPAREN);
+
+    auto thenBranch = parseBlockOrStatement();
+
+    std::unique_ptr<Node> elseBranch = nullptr;
+
+    if (current().type == TokenType::ELSE) {
+        advance();
+        elseBranch = parseBlockOrStatement();
+    }
+
+    return std::make_unique<IfStmt>(
+        std::move(condition),
+        std::move(thenBranch),
+        std::move(elseBranch)
+    );
+}
+
+std::unique_ptr<Node> Parser::parseBlock() {
+    expect(TokenType::LBRACE);
+
+    std::vector<std::unique_ptr<Node>> stmts;
+
+    while (current().type != TokenType::RBRACE &&
+           current().type != TokenType::EOF_) {
+        stmts.push_back(parseStatement());
+    }
+
+    expect(TokenType::RBRACE);
+
+    return std::make_unique<Program>(std::move(stmts));
+}
+
+std::unique_ptr<Node> Parser::parseBlockOrStatement() {
+    if (current().type == TokenType::LBRACE) {
+        return parseBlock();
+    }
+
+    return parseStatement();
+}
+
 std::unique_ptr<Node> Parser::parsePrintStmt() {
     expect(TokenType::PRINT);
     expect(TokenType::LPAREN);
@@ -102,14 +163,52 @@ std::unique_ptr<Node> Parser::parsePrintArg() {
 }
 
 std::unique_ptr<Node> Parser::parseExpression() {
-    auto left = parseTerm();
-    while (current().type == TokenType::PLUS || current().type == TokenType::MINUS) {
+    return parseComparison();
+}
+
+std::unique_ptr<Node> Parser::parseComparison() {
+    auto left = parseAdditive();
+
+    while (current().type == TokenType::LT ||
+           current().type == TokenType::GT ||
+           current().type == TokenType::LE ||
+           current().type == TokenType::GE ||
+           current().type == TokenType::EQ ||
+           current().type == TokenType::NE) {
+
         auto op = current().value;
         advance();
-        auto right = parseTerm();
-        // Usa o construtor de BinOp definido em ast.h
-        left = std::make_unique<BinOp>(op, std::move(left), std::move(right));
+
+        auto right = parseAdditive();
+
+        left = std::make_unique<BinOp>(
+            op,
+            std::move(left),
+            std::move(right)
+        );
     }
+
+    return left;
+}
+
+std::unique_ptr<Node> Parser::parseAdditive() {
+    auto left = parseTerm();
+
+    while (current().type == TokenType::PLUS ||
+           current().type == TokenType::MINUS) {
+
+        auto op = current().value;
+        advance();
+
+        auto right = parseTerm();
+
+        left = std::make_unique<BinOp>(
+            op,
+            std::move(left),
+            std::move(right)
+        );
+    }
+
     return left;
 }
 
